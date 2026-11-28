@@ -33,3 +33,6 @@ Thumbs.db
 
 # Backup files
 she2-backup-*.json
+
+# Pages deploy staging
+_site/

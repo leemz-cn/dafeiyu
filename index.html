@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <title>大肥鱼</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b1d3a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="app">
+        <!-- header -->
+        <header class="header">
+            <div class="status">
+                <span class="dot"></span>
+                <span class="status-text" id="statusText">正在加载...</span>
+            </div>
+            <div class="header-actions">
+                <button id="btnPersonality" class="icon-btn" title="切换性格">🎭</button>
+                <button id="btnOutfit" class="icon-btn" title="切换服装">👗</button>
+                <button id="btnSleep" class="icon-btn" title="睡眠模式">😴</button>
+                <button id="btnTTS" class="icon-btn" title="语音开关">🔊</button>
+                <button id="btnBackup" class="icon-btn" title="导出备份">💾</button>
+                <button id="btnRestore" class="icon-btn" title="导入备份">📂</button>
+                <input type="file" id="restoreFile" accept="application/json" hidden>
+            </div>
+        </header>
+
+        <!-- 角色 + 表情 + 心情 -->
+        <section class="stage">
+            <div class="character-wrap">
+                <div class="breathe">
+                    <svg class="character outfit-summer" id="character" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" style="cursor:pointer">
+                        <defs>
+                            <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1e3a6e"/>
+                                <stop offset="100%" stop-color="#5aa3d9"/>
+                            </linearGradient>
+                            <linearGradient id="tailGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#0f284f"/>
+                                <stop offset="100%" stop-color="#3b7cb8"/>
+                            </linearGradient>
+                            <clipPath id="bodyClip">
+                                <path d="M 70 130 Q 65 165 65 190 Q 65 215 100 215 Q 135 215 135 190 Q 135 165 130 130 Z"/>
+                            </clipPath>
+                        </defs>
+                        <!-- 尾巴 -->
+                        <g class="tail-group">
+                            <path class="tail" d="M 70 210 Q 40 230 20 220 Q 35 200 60 205" fill="url(#tailGrad)"/>
+                            <path class="tail inner" d="M 65 210 Q 45 222 30 215 Q 42 205 60 208" fill="#8ec5f5" opacity="0.5"/>
+                            <path class="tail" d="M 130 210 Q 160 230 180 220 Q 165 200 140 205" fill="url(#tailGrad)"/>
+                            <path class="tail inner" d="M 135 210 Q 155 222 170 215 Q 158 205 140 208" fill="#8ec5f5" opacity="0.5"/>
+                        </g>
+                        <!-- 身体 -->
+                        <g class="body-group">
+                            <path class="body" d="M 70 130 Q 65 165 65 190 Q 65 215 100 215 Q 135 215 135 190 Q 135 165 130 130 Z" fill="#0b1d3a"/>
+                            <!-- 围裙 -->
+                            <path class="apron" d="M 78 155 Q 75 180 78 200 L 122 200 Q 125 180 122 155 Z" fill="#eef5ff"/>
+                            <rect class="apron-tie" x="95" y="155" width="10" height="6" rx="3" fill="#1e3a6e"/>
+                            <!-- 领口 -->
+                            <path class="collar" d="M 88 128 Q 100 135 112 128" fill="none" stroke="#eef5ff" stroke-width="4" stroke-linecap="round"/>
+                            <circle class="gem" cx="100" cy="131" r="4" fill="#5aa3d9"/>
+                        </g>
+                        <!-- 头 -->
+                        <g class="head-group">
+                            <ellipse cx="100" cy="100" rx="50" ry="48" fill="url(#hair)"/>
+                            <!-- 眉毛 -->
+                            <g class="eyebrows">
+                                <path class="eyebrow left" d="M 72 88 Q 82 84 92 88" fill="none" stroke="#1e3a6e" stroke-width="2.5" stroke-linecap="round"/>
+                                <path class="eyebrow right" d="M 108 88 Q 118 84 128 88" fill="none" stroke="#1e3a6e" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- 鲸鱼鳍耳 左 -->
+                            <path class="fin-ear" d="M 52 88 Q 30 78 28 62 Q 38 58 48 70 Z" fill="#3b7cb8"/>
+                            <path class="fin-ear inner" d="M 48 84 Q 36 78 35 66 Q 42 64 46 72 Z" fill="#8ec5f5" opacity="0.4"/>
+                            <!-- 鲸鱼鳍耳 右 -->
+                            <path class="fin-ear" d="M 148 88 Q 170 78 172 62 Q 162 58 152 70 Z" fill="#3b7cb8"/>
+                            <path class="fin-ear inner" d="M 152 84 Q 164 78 165 66 Q 158 64 154 72 Z" fill="#8ec5f5" opacity="0.4"/>
+                            <!-- 发带 -->
+                            <path class="ribbon" d="M 60 85 Q 100 75 140 85" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+                            <circle class="ribbon-knot" cx="100" cy="82" r="5" fill="#3b7cb8"/>
+                            <!-- 呆毛 -->
+                            <path class="ahoge" d="M 100 52 Q 108 35 115 40" fill="none" stroke="#1e3a6e" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 眼睛 -->
+                            <g class="eyes">
+                                <ellipse cx="82" cy="98" rx="7" ry="8" fill="#0b1d3a"/>
+                                <ellipse cx="118" cy="98" rx="7" ry="8" fill="#0b1d3a"/>
+                                <circle cx="85" cy="95" r="3" fill="#ffffff"/>
+                                <circle cx="121" cy="95" r="3" fill="#ffffff"/>
+                                <circle cx="80" cy="100" r="1.2" fill="#ffffff" opacity="0.8"/>
+                                <circle cx="116" cy="100" r="1.2" fill="#ffffff" opacity="0.8"/>
+                                <!-- 眼泪 -->
+                                <path class="tear left" d="M 80 106 Q 82 112 80 114 Q 78 112 80 106" fill="#8ec5f5" opacity="0"/>
+                                <path class="tear right" d="M 120 106 Q 122 112 120 114 Q 118 112 120 106" fill="#8ec5f5" opacity="0"/>
+                            </g>
+                            <!-- 腮红 -->
+                            <ellipse class="blush" cx="72" cy="110" rx="8" ry="5" fill="#ff9a9a" opacity="0.25"/>
+                            <ellipse class="blush" cx="128" cy="110" rx="8" ry="5" fill="#ff9a9a" opacity="0.25"/>
+                            <!-- 嘴 -->
+                            <g id="mouth">
+                                <path class="mouth-line" d="M 92 116 Q 100 122 108 116" fill="none" stroke="#0b1d3a" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                        <!-- 手 -->
+                        <g class="hands">
+                            <circle class="hand left-hand" id="leftHand" cx="68" cy="160" r="9" fill="#0b1d3a"/>
+                            <circle class="hand right-hand" id="rightHand" cx="132" cy="160" r="9" fill="#0b1d3a"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mood-badge" id="moodBadge">心情：平静</div>
+                <div class="companion" id="companion">陪伴时长：加载中...</div>
+            </div>
+        </section>
+
+        <!-- 对话区 -->
+        <section class="chat">
+            <div class="messages" id="messages">
+                <div class="msg system">你好呀，我是小鲸鲸，以后请多关照~</div>
+            </div>
+        </section>
+
+        <!-- 输入区 -->
+        <footer class="input-bar">
+            <input id="userInput" type="text" placeholder="和我说点什么..." autocomplete="off">
+            <button id="btnSend">发送</button>
+        </footer>
+
+        <!-- 心情周期弹窗 -->
+        <div class="modal" id="moodModal" hidden>
+            <div class="modal-backdrop"></div>
+            <div class="modal-card">
+                <div class="modal-title">今日心情报告</div>
+                <div class="modal-body" id="moodModalBody"></div>
+                <button class="modal-close" id="moodModalClose">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/js/app.js"></script>
+</body>
+</html>

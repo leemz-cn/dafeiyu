@@ -1,0 +1,183 @@
+:root{
+    --bg:#0b1d3a;
+    --panel:#0f2a55;
+    --ink:#eef5ff;
+    --accent:#5aa3d9;
+    --accent2:#8ec5f5;
+    --danger:#ff7b7b;
+    --ok:#7bffaf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#06132b,#0b1d3a);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,PingFang SC,Microsoft YaHei,sans-serif}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;position:relative}
+
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(15,42,85,.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(142,197,245,.15);position:sticky;top:0;z-index:10}
+.status{display:flex;align-items:center;gap:8px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7bffaf;box-shadow:0 0 6px #7bffaf}
+.header-actions{display:flex;gap:8px}
+.icon-btn{background:transparent;border:1px solid rgba(142,197,245,.25);color:var(--ink);border-radius:10px;padding:6px 8px;font-size:16px;cursor:pointer;line-height:1}
+
+.stage{flex:0 0 auto;padding:20px 16px 8px;display:flex;flex-direction:column;align-items:center}
+.character-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.breathe{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.character{width:220px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.tail-group{transform-origin:100px 210px;animation:tailSway 3.6s ease-in-out infinite}
+@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.eyes{transform-origin:center;animation:blink 3.8s linear infinite}
+@keyframes blink{0%,45%,55%,100%{transform:scaleY(1)}50%{transform:scaleY(0.1)}}
+.ahoge{transform-origin:100px 52px;animation:ahoge 2.2s ease-in-out infinite}
+@keyframes ahoge{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+
+/* 表情 class */
+.character.expr-happy .mouth-line{d:path("M 92 116 Q 100 126 108 116");stroke:#0b1d3a}
+.character.expr-happy .eyes ellipse{ry:6}
+.character.expr-serious .mouth-line{d:path("M 92 118 Q 100 118 108 118");stroke:#0b1d3a}
+.character.expr-daze .eyes ellipse{ry:2}
+.character.expr-daze .mouth-line{d:path("M 96 120 Q 100 124 104 120");stroke:#0b1d3a;fill:none}
+.character.expr-sad .mouth-line{d:path("M 92 122 Q 100 116 108 122");stroke:#0b1d3a}
+
+/* 眉毛动画（生气/害羞） */
+.character.expr-serious .eyebrow.left{d:path("M 72 84 Q 82 80 92 84");stroke:#1e3a6e}
+.character.expr-serious .eyebrow.right{d:path("M 108 84 Q 118 80 128 84");stroke:#1e3a6e}
+.character.expr-happy .eyebrow.left{d:path("M 72 86 Q 82 82 92 86");stroke:#1e3a6e}
+.character.expr-happy .eyebrow.right{d:path("M 108 86 Q 118 82 128 86");stroke:#1e3a6e}
+
+/* 服装系统 */
+.character.outfit-summer .body{fill:#0b1d3a}
+.character.outfit-summer .apron{fill:#eef5ff}
+.character.outfit-summer .apron-tie{fill:#1e3a6e}
+.character.outfit-summer .collar{stroke:#eef5ff}
+.character.outfit-summer .gem{fill:#5aa3d9}
+.character.outfit-summer .ribbon{stroke:#ffffff}
+.character.outfit-summer .ribbon-knot{fill:#3b7cb8}
+
+.character.outfit-winter .body{fill:#c8b8a8}
+.character.outfit-winter .apron{fill:#ffb6c1}
+.character.outfit-winter .apron-tie{fill:#8b5a5a}
+.character.outfit-winter .collar{stroke:#ffb6c1}
+.character.outfit-winter .gem{fill:#ffd700}
+.character.outfit-winter .ribbon{stroke:#ffffff}
+.character.outfit-winter .ribbon-knot{fill:#8b5a5a}
+.character.outfit-winter .hand{fill:#c8b8a8}
+
+.character.outfit-home .body{fill:#b0b0b0}
+.character.outfit-home .apron{fill:#d0d0d0}
+.character.outfit-home .apron-tie{fill:#808080}
+.character.outfit-home .collar{stroke:#d0d0d0}
+.character.outfit-home .gem{fill:#a0a0a0}
+.character.outfit-home .ribbon{stroke:#f0f0f0}
+.character.outfit-home .ribbon-knot{fill:#808080}
+
+.character.outfit-spring .body{fill="#ffb6c1"}
+.character.outfit-spring .apron{fill="#fff0f5"}
+.character.outfit-spring .apron-tie{fill="#ff69b4"}
+.character.outfit-spring .collar{stroke:#fff0f5}
+.character.outfit-spring .gem{fill="#ff1493"}
+.character.outfit-spring .ribbon{stroke="#ffffff"}
+.character.outfit-spring .ribbon-knot{fill="#ff69b4"}
+
+/* 动作系统 - 第一期 */
+.character.act-angry .head-group{animation:angryShake .4s ease-in-out}
+@keyframes angryShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.character.act-angry .eyebrow.left{d:path("M 72 82 Q 82 88 92 84");stroke:#1e3a6e}
+.character.act-angry .eyebrow.right{d:path("M 108 84 Q 118 88 128 82");stroke:#1e3a6e}
+.character.act-angry .mouth-line{d:path("M 92 122 Q 100 116 108 122");stroke:#0b1d3a}
+
+.character.act-sway .head-group{animation:headSway 1.2s ease-in-out infinite}
+@keyframes headSway{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+.character.act-sway .eyes{animation:blinkFast 1s linear infinite}
+@keyframes blinkFast{0%,40%,60%,100%{transform:scaleY(1)}50%{transform:scaleY(0.1)}}
+
+.character.act-shy .head-group{animation:shyNod 2s ease-in-out infinite}
+@keyframes shyNod{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(-3deg)}}
+.character.act-shy .blush{opacity:0.6 !important}
+.character.act-shy .mouth-line{d:path("M 94 118 Q 100 122 106 118");stroke:#0b1d3a}
+
+.character.act-blush .blush{opacity:0.6 !important;transition:opacity .3s}
+.character.act-blush .mouth-line{d:path("M 94 118 Q 100 122 106 118");stroke:#0b1d3a}
+
+/* 动作系统 - 第二期 */
+.character.act-holdstomach .left-hand{animation:holdStomach 1.5s ease-in-out infinite}
+@keyframes holdStomach{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,10px)}}
+
+.character.act-cry .tear{opacity:0.8;animation:tearDrop 1s ease-in infinite}
+@keyframes tearDrop{0%{transform:translateY(0);opacity:0.8}100%{transform:translateY(15px);opacity:0}}
+.character.act-cry .mouth-line{d:path("M 92 122 Q 100 126 108 122");stroke:#0b1d3a}
+
+.character.act-lookdown .head-group{animation:lookDown 2s ease-in-out infinite}
+@keyframes lookDown{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+.character.act-turnaway .head-group{animation:turnAway 2s ease-in-out infinite}
+@keyframes turnAway{0%,100%{transform:rotate(0)}50%{transform:rotate(-15deg)}}
+
+.character.act-peek .head-group{animation:peek 2.5s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:rotate(0)}30%{transform:rotate(-15deg)}60%{transform:rotate(0)}}
+
+.character.act-yawn .mouth-line{d:path("M 94 118 Q 100 128 106 118");stroke:#0b1d3a;fill:rgba(11,29,58,0.1)}
+.character.act-yawn .eyes{animation:yawnBlink 3s ease-in-out infinite}
+@keyframes yawnBlink{0%,60%,100%{transform:scaleY(1)}80%{transform:scaleY(0.1)}}
+
+/* 动作系统 - 第三期 */
+.character.act-stomp .head-group{animation:stompShake .5s ease-in-out infinite}
+@keyframes stompShake{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-3px) rotate(2deg)}}
+.character.act-stomp .left-hand{animation:stompLeft 1s ease-in-out infinite}
+@keyframes stompLeft{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,-10px)}}
+.character.act-stomp .right-hand{animation:stompRight 1s ease-in-out infinite}
+@keyframes stompRight{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-10px)}}
+
+.character.act-crossarms .left-hand{transform:translate(15px,-5px)}
+.character.act-crossarms .right-hand{transform:translate(-15px,-5px)}
+.character.act-crossarms .head-group{animation:crossArmsLook 2s ease-in-out infinite}
+@keyframes crossArmsLook{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+
+.character.act-stretch .head-group{animation:stretch 1.5s ease-in-out infinite}
+@keyframes stretch{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.02)}}
+.character.act-stretch .hands{animation:stretchHands 1.5s ease-in-out infinite}
+@keyframes stretchHands{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.character.act-stretch .eyes{animation:stretchBlink 1.5s ease-in-out infinite}
+@keyframes stretchBlink{0%,80%,100%{transform:scaleY(1)}90%{transform:scaleY(0.1)}}
+
+.character.act-close .head-group{animation:closeApproach 2s ease-in-out infinite}
+@keyframes closeApproach{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.character.act-close .eyes ellipse{ry:6}
+.character.act-close .mouth-line{d:path("M 94 118 Q 100 123 106 118");stroke:#0b1d3a}
+
+/* 睡眠模式 */
+.character.sleeping{filter:brightness(0.7) drop-shadow(0 0 8px rgba(91,163,217,0.3))}
+.character.sleeping .eyes ellipse{ry:1;fill:#1e3a6e}
+.character.sleeping .mouth-line{d:path("M 96 120 Q 100 124 104 120");stroke:#0b1d3a;fill:rgba(11,29,58,0.2)}
+.character.waking{animation:wakeShake .5s ease-in-out}
+@keyframes wakeShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+/* 睡眠时整体呼吸变慢 */
+.app.sleeping .breathe{animation:breathe 6s ease-in-out infinite}
+.app.sleeping .tail-group{animation:tailSway 6s ease-in-out infinite}
+.app.sleeping .eyes{animation:blink 8s linear infinite}
+
+.mood-badge{background:var(--panel);border:1px solid rgba(142,197,245,.25);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--accent2);box-shadow:inset 0 0 12px rgba(91,163,217,.08)}
+.companion{font-size:12px;color:rgba(238,245,255,.6)}
+
+.chat{flex:1 1 auto;min-height:0;padding:8px 16px 12px;display:flex;flex-direction:column}
+.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{max-width:82%;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.45;word-break:break-word;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.system{align-self:flex-start;background:var(--panel);border:1px solid rgba(142,197,245,.25);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:#1e3a6e;border-bottom-right-radius:4px}
+.msg .meta{font-size:11px;opacity:.6;margin-bottom:2px}
+
+.input-bar{display:flex;gap:8px;padding:10px 16px 14px;background:linear-gradient(180deg,rgba(15,42,85,.6),rgba(6,19,43,.9));backdrop-filter:blur(6px);border-top:1px solid rgba(142,197,245,.15);position:sticky;bottom:0}
+.input-bar input{flex:1;background:#0f2a55;border:1px solid rgba(142,197,245,.3);color:var(--ink);padding:12px 14px;border-radius:12px;font-size:16px;outline:none}
+.input-bar button{background:#1e3a6e;color:var(--ink);border:1px solid rgba(142,197,245,.3);border-radius:12px;padding:0 16px;font-size:15px;cursor:pointer}
+
+/* 心情弹窗 */
+.modal[hidden]{display:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(6,19,43,.7);backdrop-filter:blur(4px)}
+.modal-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,360px);background:linear-gradient(180deg,#0f2a55,#0b1d3a);border:1px solid rgba(142,197,245,.25);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--accent2)}
+.modal-body{font-size:14px;line-height:1.6;color:rgba(238,245,255,.9)}
+.modal-close{margin-top:14px;width:100%;padding:10px;border-radius:10px;background:#1e3a6e;color:var(--ink);border:1px solid rgba(142,197,245,.3);font-size:15px;cursor:pointer}
+
+/* 滚动条 */
+.messages::-webkit-scrollbar{width:4px}
+.messages::-webkit-scrollbar-thumb{background:rgba(142,197,245,.2);border-radius:2px}

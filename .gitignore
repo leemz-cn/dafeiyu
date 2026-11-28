@@ -7,7 +7,9 @@ android/.gradle/
 android/app/build/
 android/build/
 android/capacitor-cordova-android-plugins/build/
-android/gradle/wrapper/gradle-wrapper.properties
+# 注意：不要忽略 gradle-wrapper.properties，CI 需要它来构建
+# android/gradle/wrapper/gradle-wrapper.properties
+android/local.properties
 
 # Build outputs
 *.apk
